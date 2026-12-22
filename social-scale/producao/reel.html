@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1080px;height:1920px;overflow:hidden;background:var(--marca);position:relative}
+#cab{position:absolute;left:84px;top:220px;width:900px}
+#cab h1{font-size:140px}
+#jan{position:absolute;left:84px;width:850px;top:660px;height:860px;background:var(--papel);overflow:hidden;border:10px solid var(--tinta)}
+#topo{position:absolute;z-index:2;left:0;right:0;top:0;height:104px;background:var(--tinta);color:var(--papel);font-size:40px;font-weight:700;padding:28px 34px}
+#msgs{position:absolute;left:30px;right:30px;bottom:30px;display:flex;flex-direction:column;gap:20px}
+.m{font-size:46px;line-height:1.18;font-weight:550;padding:22px 30px;max-width:640px;width:fit-content}
+.b{background:#fff}.u{background:var(--tinta);color:var(--papel);align-self:flex-end}
+.s{background:var(--tomate);font-weight:800;font-size:56px;max-width:none;width:100%}
+.dig{letter-spacing:.2em;font-weight:900}
+#fim{position:absolute;inset:0;background:var(--tomate);padding:250px 146px 0 84px;display:none;z-index:9}
+#fim h2{font-size:360px;letter-spacing:-.04em;line-height:.85}
+#fim p{font-size:58px;margin-top:40px;font-weight:600}
+#fim .f{font-size:32px;font-weight:500}
+#fim .am{border-top:6px solid;padding-top:36px;margin-top:64px;font-weight:800}
+</style>
+<div id="cab"><h1>Pedi promoção pro chatbot do RH</h1></div>
+<div id="jan"><div id="topo">Lia, assistente virtual do RH</div><div id="msgs"></div></div>
+<div id="fim"><h2>20%</h2><p>dos consumidores dizem ter boa experiência resolvendo problema só com chatbot.</p><p class="f">CX Trends 2026, Opinion Box e Octadesk. 2.000 entrevistados.</p><p>Saber consertar isso é uma baita passada pro lado.</p><p class="am">Amanhã: 5 jeitos de ouvir “não” sem ninguém falar “não”.</p></div>
+<script>
+const R=[[.6,'b','Oi! Eu sou a Lia. Como posso ajudar?'],[2.2,'u','Quero falar da minha promoção'],[4.4,'b','Entendi! Você quer participar do sorteio da cesta de Natal.',1],[6.8,'u','Não. Promoção de cargo.'],[8.8,'b','Para promoção de cargo, digite 1.',1],[10.4,'u','1'],[11.9,'b','Opção inválida.',1],[13.4,'u','Quero falar com uma pessoa'],[15.6,'b','Claro! Vou te transferir pro seu gestor.',1],[18,'s','Seu gestor foi promovido.',1]];
+const FIM=21, DUR=28;
+function quadro(t){
+ let h='';for(const [k,c,x,d] of R){ if(t>=k) h+=`<div class="m ${c}">${x}</div>`; else if(d&&t>=k-1.0) h+=`<div class="m b dig">${'•'.repeat(1+Math.floor((t*4)%3))}</div>`; }
+ msgs.innerHTML=h; fim.style.display=t>=FIM?'block':'none';
+}
+quadro(+(new URLSearchParams(location.search).get('t')||0));
+</script></html>

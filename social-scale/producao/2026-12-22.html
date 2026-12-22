@@ -1,0 +1,61 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.peca{position:relative;overflow:hidden;width:1080px;height:1350px}
+.peca svg{position:absolute;left:0;top:0}
+.t{position:absolute;left:84px;right:84px;top:96px}
+.rod{position:absolute;left:84px;right:84px;bottom:56px;font-size:32px;font-weight:600}
+/* post 1 */
+#post1{background:var(--tomate)}
+#post1 h1{font-size:172px;width:690px}
+#post1 .rod{font-size:42px;width:600px;bottom:84px;line-height:1.2}
+/* carrossel */
+#carrossel{display:flex;width:7560px;height:1350px;position:relative;background:var(--papel)}
+#carrossel>svg{position:absolute;left:0;top:0;z-index:2}
+#carrossel .peca{flex:none}
+.s1{background:var(--marca)} .s7{background:var(--tomate)}
+.s1 h1{font-size:184px}
+.s2 h2{font-size:430px;line-height:.8;letter-spacing:-.04em}
+.s2 p{font-size:52px;margin-top:44px;width:850px}
+h2{font-size:118px}
+.txt{font-size:50px;margin-top:40px;width:860px}
+.fonte{font-size:30px!important;margin-top:30px!important;font-weight:500}
+ul{list-style:none;padding:0;margin-top:52px}
+li{font-size:50px;line-height:1.18;font-weight:600;padding:26px 0;border-top:4px solid var(--tinta)}
+.rota{display:flex;flex-direction:column;gap:18px;margin-top:48px;font-size:50px;font-weight:600;line-height:1.15}
+.rota div{background:var(--tinta);color:var(--papel);padding:24px 32px;width:max-content;max-width:880px}
+.rota div:nth-child(2){margin-left:70px}.rota div:nth-child(3){margin-left:140px;background:var(--tomate);color:var(--tinta)}
+.fala{background:#fff;padding:44px 48px;margin-top:48px;font-size:52px;line-height:1.24;font-weight:600}
+mark{background:var(--marca);color:inherit;padding:0 .12em}
+</style>
+<div class="peca" id="post1">
+ <svg id="esc1" width="1080" height="1350"></svg>
+ <div class="t"><h1>Você bateu a meta. Quem subiu foi o outro.</h1></div>
+ <div class="rod">Meio-dia eu conto por que a escada parou de funcionar.</div>
+</div>
+<div id="carrossel"><svg id="esc2" width="7560" height="1350"></svg>
+<div class="peca s1"><div class="t"><h1>Seu próximo cargo pode não ser pra cima</h1></div></div>
+<div class="peca s2"><div class="t"><h2>86%</h2><p>dos líderes de talentos no Brasil acham que andar de lado e aprender coisa nova vai pesar tanto quanto subir de cargo.</p><p class="fonte">Korn Ferry, Tendências de Talento 2027. 174 líderes no Brasil. Via Exame.</p></div></div>
+<div class="peca"><div class="t"><h2 style="font-size:168px">Só que existe lado errado</h2><p class="txt">Mudar de área pra fugir do chefe é fuga. Troca o crachá, e o problema vai junto na mudança.</p></div></div>
+<div class="peca"><div class="t"><h2>O lado certo passa por 3 perguntas</h2><ul><li>Vou aprender algo que meu cargo não ensina?</li><li>Fico mais perto do cliente, da receita ou do produto?</li><li>Quem decide vai ver meu trabalho?</li></ul></div></div>
+<div class="peca"><div class="t"><h2>Um exemplo de rota</h2><div class="rota"><div>Atendimento: ouve a dor</div><div>CX: acha o padrão da dor</div><div>Produto: resolve a dor</div></div><p class="txt">Dois anos ouvindo cliente ensinam coisa que o roadmap não sabe.</p></div></div>
+<div class="peca"><div class="t"><h2>Como pedir sem parecer desistência</h2><p class="fala">“Quero passar 6 meses em <mark>área</mark> pra aprender <mark>habilidade</mark>. Volto entregando <mark>resultado</mark>. O que precisa acontecer pra isso rolar?”</p></div></div>
+<div class="peca s7"><div class="t"><h2 style="font-size:150px">Salva pra conversa de janeiro</h2><p class="txt">Hoje, às 19h: pedi minha promoção pro chatbot do RH. Deu ruim.</p></div></div>
+</div>
+<script>
+const ink='#17150f',L=(x1,y1,x2,y2,w=22)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="${w}" stroke-linecap="square"/>`;
+// escada em pé: degraus somem no alto, um pendurado
+let a=L(800,-20,800,1400,26)+L(1010,-20,1010,1400,26);
+for(const y of [1290,1170,1050,930,810]) a+=L(800,y,1010,y);
+a+=L(800,690,872,742)+L(938,690,1010,690)+L(800,570,836,570)+L(980,450,1010,450);
+esc1.innerHTML=a;
+// escada deitada, contínua pelos 7 slides; quebra no slide 3
+const y1=1090,y2=1250;let b='';
+const q0=2700,q1=2900;
+b+=L(110,y1,q0,y1,24)+L(110,y2,q0-60,y2,24)+L(q1+40,y1,7420,y1,24)+L(q1,y2,7420,y2,24);
+for(let x=190;x<7400;x+=135) if(x<q0-90||x>q1+60) b+=L(x,y1,x,y2,20);
+b+=L(q0+10,y1+12,q0+70,y1+120,24);
+// pessoa caminhando sobre a escada, um passo por slide
+const P=(x,f=1,cai=0)=>`<g transform="translate(${x} ${y1-14}) ${cai?'rotate(-14)':''}" stroke="${ink}" stroke-width="20" stroke-linecap="round" fill="none"><circle cx="4" cy="-172" r="25" fill="${ink}" stroke="none"/><path d="M0-134 L-4-68 M-4-68 L-34-4 M-4-68 L${26} -36 L${30} -4 M0-122 L-32-84 M0-122 L36-92"/><rect x="28" y="-96" width="38" height="30" fill="#ff4b2b" stroke-width="8"/></g>`;
+b+=P(250)+P(1080+850)+P(2600,1,1)+P(4320+880)+P(3240+480)+P(5400+900)+P(6480+780);
+esc2.innerHTML=b;
+</script></html>

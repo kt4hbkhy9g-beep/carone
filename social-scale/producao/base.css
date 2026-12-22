@@ -1,0 +1,6 @@
+@font-face{font-family:Archivo;src:url(fontes/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+:root{--tinta:#17150f;--papel:#e6ebe8;--tomate:#ff4b2b;--marca:#f3ef3a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Archivo;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:850;font-stretch:76%;line-height:.93;letter-spacing:-.015em;text-wrap:balance}
+p{line-height:1.28;font-weight:500;text-wrap:pretty}
