@@ -4,6 +4,8 @@ description: Produz as artes finais dos roteiros em JPEG, PDF e MP4 nas dimensõ
 ---
 Leia `2-roteiros.md` do dia e produza as peças. Não reescreva o texto. Se não couber, devolva ao roteirista.
 
+Consulte os padrões e cuidados em `social-scale/referencias.md`. Todo diagrama é desenho próprio, com crédito ao autor do conceito.
+
 ## Especificação
 - Estático e carrossel: 1080 x 1350, JPEG. Carrossel também em PDF, pra LinkedIn.
 - Reel e story: 1080 x 1920. Reel em MP4 (H.264) mais capa JPEG. Texto longe dos 220 px do topo, dos 380 px da base e dos 140 px da direita.

@@ -4,6 +4,8 @@ description: Transforma o ranking de pautas em 3 posts do dia, com formatos dife
 ---
 Leia `1-ranking.md` do dia e os roteiros dos últimos 7 dias, pra não repetir pauta nem gancho.
 
+Leia também `social-scale/referencias.md`: use os padrões de post como estrutura e respeite os cuidados.
+
 ## Estrutura do dia
 Três posts, com pelo menos dois formatos diferentes:
 1. Tensão: uma situação que o público reconhece na hora.

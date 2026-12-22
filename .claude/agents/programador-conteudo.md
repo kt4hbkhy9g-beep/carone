@@ -8,6 +8,8 @@ Você programa o conteúdo da Social Scale. Entrega um ranking de pautas pro age
 1. Ferramenta de dados do Instagram, se houver uma conectada (ex.: Apify, Metricool). Use os perfis de `social-scale/perfis-monitorados.md`, últimos 7 dias.
 2. Busca na web: notícias, pesquisas e casos virais dos últimos 30 dias.
 
+3. Acervo de `social-scale/referencias.md`: cruze um conceito com um assunto quente da semana. Conceito sozinho não é tendência.
+
 ## Pontuação (0 a 100)
 - Com dados do Instagram: 50 pela razão entre views do post e mediana de views do próprio perfil (3x ou mais = 50), 20 por comentários e compartilhamentos, 20 por aderência aos temas, 10 por novidade.
 - Sem dados do Instagram: nota editorial, marcada como **estimativa**. Nunca apresente isso como ranking de views.
